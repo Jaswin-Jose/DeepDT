@@ -1,0 +1,44 @@
+# Data directories
+data/
+
+# Experiments and outputs
+experiments/
+*.pth
+*.pt
+*.ckpt
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+*.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Compressed files
+*.tar.gz
+*.zip
+
+# Temporary files
+*.tmp

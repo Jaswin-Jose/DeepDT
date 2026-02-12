@@ -1,0 +1,56 @@
+# DeepDT Point Cloud Denoising Configuration
+# Example configuration file for training and testing
+
+# ===== Paths =====
+experiment_dir: "./experiments/denoise_v1"
+model_path: "model.pth"
+data_dir: "./data"
+
+# ===== Training Parameters =====
+epochs: 200
+batch_size: 4
+num_workers: 2
+learning_rate: 0.001
+
+# ===== Model Architecture =====
+num_layers: 5           # Number of encoder/decoder layers
+k_n: 16                 # Number of nearest neighbors for local features
+sub_sampling_ratio:     # Downsampling ratio for each layer
+  - 2
+  - 2
+  - 2
+  - 2
+  - 2
+
+# Feature configuration
+use_normal: true        # Use normal vectors (true recommended, requires normals in PLY)
+ref_num: 7             # Legacy parameter (not used in denoising)
+
+# ===== Loss Configuration =====
+weight_displacement: 0.3   # Weight for L1 displacement loss
+weight_position: 0.7       # Weight for EMD position loss
+
+# Alternative: Use weight_ratio (legacy)
+# weight_ratio: 1.5  # If using this, displacement:position = 1:weight_ratio
+
+# ===== Hardware Configuration =====
+cuda: true
+device_ids:
+  - 0                  # GPU IDs (e.g., [0, 1] for multi-GPU)
+
+# ===== Training Options =====
+pretrained: false      # Load pretrained model
+is_training: true      # Set to false for inference
+
+# ===== Data Configuration =====
+# Note: DTU dataset loader needs to be adapted for your data
+# Expected structure:
+#   data_dir/
+#     train/
+#       scan_001/noisy_points.ply
+#       scan_001/clean_points.ply
+#       ...
+#     test/
+#       scan_101/noisy_points.ply
+#       scan_101/clean_points.ply
+#       ...
